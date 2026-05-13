@@ -1,0 +1,256 @@
+<!-- index.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ETH Wallet App</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+
+            background:
+            linear-gradient(
+                135deg,
+                #0f0f0f,
+                #1a1a1a,
+                #111111
+            );
+
+            color:white;
+
+            min-height:100vh;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            padding:20px;
+        }
+
+        .container{
+
+            width:450px;
+
+            background:#1e1e1e;
+
+            border-radius:15px;
+
+            padding:30px;
+
+            box-shadow:
+            0 0 20px rgba(0,255,255,0.2);
+
+            border:1px solid #00ffff33;
+        }
+
+        h1{
+
+            text-align:center;
+
+            color:#00ffff;
+
+            margin-bottom:20px;
+        }
+
+        button{
+
+            width:100%;
+
+            padding:12px;
+
+            border:none;
+
+            border-radius:8px;
+
+            font-size:16px;
+
+            font-weight:bold;
+
+            cursor:pointer;
+
+            margin-top:15px;
+
+            transition:0.3s;
+        }
+
+        #connectBtn{
+
+            background:#00ffff;
+
+            color:black;
+        }
+
+        #connectBtn:hover{
+
+            background:#00cccc;
+        }
+
+        #sendBtn{
+
+            background:#ff9800;
+
+            color:white;
+        }
+
+        #sendBtn:hover{
+
+            background:#e68a00;
+        }
+
+        input{
+
+            width:100%;
+
+            padding:12px;
+
+            margin-top:10px;
+
+            border:none;
+
+            border-radius:8px;
+
+            background:#2b2b2b;
+
+            color:white;
+
+            outline:none;
+
+            font-size:15px;
+        }
+
+        input::placeholder{
+            color:#aaa;
+        }
+
+        .box{
+
+            margin-top:18px;
+
+            padding:15px;
+
+            border-radius:10px;
+
+            background:#111;
+
+            border:1px solid #333;
+
+            word-wrap:break-word;
+
+            min-height:70px;
+        }
+
+        .success{
+            color:lightgreen;
+        }
+
+        .error{
+            color:#ff5c5c;
+        }
+
+        .info{
+            color:#00ffff;
+        }
+
+        .history{
+
+            margin-top:15px;
+
+            max-height:180px;
+
+            overflow-y:auto;
+        }
+
+        .tx{
+
+            background:#1c1c1c;
+
+            padding:10px;
+
+            margin-top:10px;
+
+            border-radius:8px;
+
+            border-left:4px solid #00ffff;
+
+            font-size:14px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>ETH Wallet</h1>
+
+        <button id="connectBtn">
+            Connect MetaMask
+        </button>
+
+        <div id="accountBox"
+             class="box">
+            Wallet not connected
+        </div>
+
+        <div id="balanceBox"
+             class="box">
+            Balance will appear here
+        </div>
+
+        <input type="text"
+               id="receiver"
+               placeholder="Receiver Address">
+
+        <input type="number"
+               id="amount"
+               placeholder="Amount in ETH">
+
+        <button id="sendBtn">
+            Send ETH
+        </button>
+
+        <div id="status"
+             class="box">
+            Transaction status
+        </div>
+
+        <div id="receivedBox"
+             class="box">
+            Incoming transactions will appear here
+        </div>
+
+        <div class="history box">
+
+            <h3>
+                Transaction History
+            </h3>
+
+            <div id="historyList"></div>
+
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
